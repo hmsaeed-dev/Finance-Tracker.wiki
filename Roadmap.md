@@ -1,7 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><p><em>Last updated: March 2026</em></p>
-<h1>Roadmap</h1>
+
 <p>Forward-looking scope only — for what's already shipped, see [[Changelog]].</p>
 <h2>Version roadmap</h2>
 
