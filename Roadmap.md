@@ -1,17 +1,29 @@
+*Last updated: March 2026*
 
-<p>Forward-looking scope only — for what's already shipped, see [[Changelog]].</p>
-<h2>Version roadmap</h2>
+# Product & Engineering Roadmap
 
-Version | Scope
--- | --
-v1.2 (current) | Core features: net worth, quick log, goals, PIN encryption, GitHub Pages deploy — see [[Product-Vision]]
-v1.3 | Advanced spending insights, category analytics, Web Worker encryption offloading
-v2.0 | Multi-device sync via Firebase/Supabase, encrypted cloud backup to Google Drive
+This document outlines the forward-looking milestone scope for HMS Tracker. For completed features and historical version milestones, refer to the [[Changelog]].
 
+---
 
-<h2>Notes</h2>
-<p>v2.0's multi-device sync is the first point at which the "zero server, zero sync" architecture (see [[Architecture-Decisions]] ADR-001, ADR-008) would meaningfully change — any sync work should revisit those ADRs rather than silently erode the offline-first guarantee.</p>
-<hr>
-<p><strong>Related:</strong> [[Changelog]] · [[Security]] · [[Architecture-Decisions]]</p></body></html><!--EndFragment-->
-</body>
-</html>
+## 1. Version Milestones
+
+| Milestone | Target Status | Engineering Scope & Deliverables |
+|---|---|---|
+| **v1.2 (Current)** | **Production** | Core 4-store MVC architecture, AES-GCM 256-bit encryption with PBKDF2 PIN derivation, 100% offline PWA caching, live GitHub Pages deployment, net worth calculations, goal tracking with Auto-Sweep, and SVG visual sparklines. |
+| **v1.3 (Upcoming)** | **Planned** | **Web Worker Cryptography:** Offload PBKDF2 key derivation and bulk JSON re-encryption to a background Web Worker to eliminate UI thread micro-stutters during heavy saves.<br>**Category Analytics:** Monthly spending breakdown bar charts with trend comparisons.<br>**6-Digit Passphrase Option:** Extend key derivation beyond 4-digit numeric PINs for users requiring hardened security. |
+| **v2.0 (Long-Term)** | **Evaluated** | **Encrypted Cloud Vault Backup:** Gated export to Google Drive / WebDAV with client-side zero-knowledge encryption.<br>**Multi-Device Peer Sync:** Peer-to-peer or zero-knowledge relay synchronization without relying on unencrypted third-party servers.<br>**Biometric WebAuthn:** Platform authenticator integration (TouchID / FaceID / Windows Hello) as a secondary unlock factor. |
+
+---
+
+## 2. Architectural Boundaries & Non-Negotiables
+
+> [!IMPORTANT]
+> The introduction of multi-device synchronization in future milestones must never compromise the client-first security model:
+> 1. **Zero-Knowledge Guarantee:** The remote relay or cloud storage provider must never receive plaintext records, encryption keys, or unhashed salts.
+> 2. **Offline-First Resilience:** The application must remain 100% functional without an active network connection. Sync operations must be strictly asynchronous.
+> 3. **Architecture Review Required:** Any changes impacting data flow must revisit [[Architecture-Decisions]] ADR-001 (Zero-Server PWA) and ADR-008 (No Bundler) before implementation.
+
+---
+
+**Related:** [[Changelog]] · [[Security]] · [[Architecture-Decisions]] · [[Product-Vision]]
